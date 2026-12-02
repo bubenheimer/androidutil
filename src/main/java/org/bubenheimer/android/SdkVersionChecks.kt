@@ -34,9 +34,9 @@ public inline fun fromSdk(version: Int, block: () -> Unit) {
     if (sdkAtLeast(version)) block()
 }
 
-public inline fun <T, S : T> S.belowSdk(version: Int, block: S.() -> T): T =
+public inline fun <S, T : S> S.belowSdkR(version: Int, block: S.() -> T): S =
     if (sdkBelow(version)) block() else this
 
 @ChecksSdkIntAtLeast(parameter = 1, lambda = 2)
-public inline fun <T, S : T> S.fromSdk(version: Int, block: S.() -> T): T =
+public inline fun <S, T : S> S.fromSdkR(version: Int, block: S.() -> T): S =
     if (sdkAtLeast(version)) block() else this
