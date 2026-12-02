@@ -38,7 +38,10 @@ kotlin {
         jvmDefault = NO_COMPATIBILITY
         verbose = false
         extraWarnings = true
-        freeCompilerArgs.add("-Xconsistent-data-class-copy-visibility")
+        freeCompilerArgs.addAll(
+            "-Xconsistent-data-class-copy-visibility",
+            "-Xreturn-value-checker=full"
+        )
 
         // DelicateCoroutinesApi is counterproductive
         optIn.add("kotlinx.coroutines.DelicateCoroutinesApi")

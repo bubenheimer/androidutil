@@ -139,7 +139,7 @@ public object Log {
         text: String? = null,
         frameworkLog: () -> Int
     ) {
-        frameworkLog()
+        val _ = frameworkLog()
 
         if (priority != VERBOSE) {
             crashLog(
