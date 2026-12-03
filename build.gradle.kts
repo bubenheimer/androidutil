@@ -20,7 +20,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget.Companion.fromTarget
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android) apply false // force intended version
+    alias(libs.plugins.kotlin.android).apply(false) // force intended version
     `maven-publish`
 }
 
@@ -40,7 +40,9 @@ kotlin {
         extraWarnings = true
         freeCompilerArgs.addAll(
             "-Xconsistent-data-class-copy-visibility",
-            "-Xreturn-value-checker=full"
+            "-Xreturn-value-checker=full",
+            "-Xrender-internal-diagnostic-names",
+            "-Xjdk-release=${libs.versions.java.source.get()}"
         )
 
         // DelicateCoroutinesApi is counterproductive
